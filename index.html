@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Record System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <div class="school-header">
+          <div class="logo-slot">
+            <img
+              id="logoImage"
+              class="logo-image"
+              src="./images/school-logo.jpeg"
+              alt="School logo"
+            />
+            <span class="logo-fallback">Logo</span>
+          </div>
+          <div class="school-text">
+            <h1>Libertad National Vocational School</h1>
+            <p>Created by ICT Students</p>
+          </div>
+        </div>
+      </header>
+
+      <section id="loginSection" class="card">
+        <h2>Teacher Login</h2>
+        <form id="loginForm">
+          <label>
+            Username
+            <input id="username" type="text" placeholder="Enter username" required />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" placeholder="Enter password" required />
+          </label>
+          <button type="submit">Login</button>
+        </form>
+        <p id="loginMessage" class="message"></p>
+
+        <div class="toggle-row">
+          <button type="button" id="toggleCreateAccount" class="link-btn">Create New Account</button>
+        </div>
+
+        <div id="createAccountPanel" class="hidden">
+          <h3>Create Teacher Account</h3>
+          <form id="createAccountForm">
+            <label>
+              New Username
+              <input id="newUsername" type="text" placeholder="Enter username" required />
+            </label>
+            <label>
+              New Password
+              <input id="newPassword" type="password" placeholder="Enter password" required />
+            </label>
+            <label>
+              Confirm Password
+              <input id="confirmPassword" type="password" placeholder="Confirm password" required />
+            </label>
+            <button type="submit">Create Account</button>
+          </form>
+          <p id="createAccountMessage" class="message"></p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="card dashboard-top">
+          <div>
+            <h2>Teacher Dashboard</h2>
+            <p id="currentAccountLabel" class="subtle"></p>
+          </div>
+          <div class="dashboard-actions">
+            <button id="exportBtn" class="secondary">Export to Excel</button>
+            <button id="logoutBtn" class="secondary">Logout</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add Student Record</h3>
+          <form id="studentForm">
+            <div class="grid">
+              <label>LRN <input name="lrn" required /></label>
+              <label>Last Name <input name="lastName" required /></label>
+              <label>First Name <input name="firstName" required /></label>
+              <label>Middle Name <input name="middleName" /></label>
+              <label>Year
+                <select name="year" required>
+                  <option value="">Select</option>
+                  <option>Grade 7</option>
+                  <option>Grade 8</option>
+                  <option>Grade 9</option>
+                  <option>Grade 10</option>
+                  <option>Grade 11</option>
+                  <option>Grade 12</option>
+                </select>
+              </label>
+              <label>Strand
+                <select name="strand" id="strandSelect" required>
+                  <option value="">Select</option>
+                  <option>STEM</option>
+                  <option>ABM</option>
+                  <option>HUMSS</option>
+                  <option>TVL</option>
+                </select>
+              </label>
+              <label id="trackLabel" class="hidden">TVL Track
+                <select name="track" id="trackSelect">
+                  <option value="">Select</option>
+                  <option>ICT</option>
+                  <option>SMAW</option>
+                  <option>EIM</option>
+                  <option>AUTOMOTIVE</option>
+                  <option>COOKERY</option>
+                </select>
+              </label>
+              <label>Gender
+                <select name="gender" required>
+                  <option value="">Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Birthdate <input name="birthdate" type="date" required /></label>
+              <label>Age <input name="age" id="age" type="number" readonly /></label>
+              <label>Address <input name="address" required /></label>
+              <label>Contact Number <input name="contactNumber" inputmode="numeric" pattern="[0-9]{11}" required /></label>
+            </div>
+
+            <h4>Parent Information</h4>
+            <div class="grid">
+              <label>Father's Name <input name="fatherName" /></label>
+              <label>Father's Occupation <input name="fatherOccupation" /></label>
+              <label>Mother's Name <input name="motherName" /></label>
+              <label>Mother's Occupation <input name="motherOccupation" /></label>
+            </div>
+
+            <button type="submit">Save Student Record</button>
+          </form>
+          <p id="formMessage" class="message"></p>
+        </div>
+
+        <div class="card">
+          <div class="records-header">
+            <h3>Saved Student Records</h3>
+            <input id="searchInput" type="text" placeholder="Search by LRN or name" />
+          </div>
+          <div id="recordsList" class="records-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
